@@ -1,0 +1,55 @@
+╔══════════════════════════════════════════════════════════╗
+║   Sorting Performance Analyzer (SPA) — Unit 3           ║
+║   Author: Anupam Chaudhary  |  Roll: 2501730151         ║
+╚══════════════════════════════════════════════════════════╝
+
+=== Correctness Check ===
+  Input:    [5, 2, 9, 1, 5, 6]
+  Expected: [1, 2, 5, 5, 6, 9]
+  Insertion Sort : [1, 2, 5, 5, 6, 9]  [PASS]
+  Merge Sort     : [1, 2, 5, 5, 6, 9]  [PASS]
+  Quick Sort     : [1, 2, 5, 5, 6, 9]  [PASS]
+
+
+Generating datasets (seed=42)...
+  Datasets ready: 3 types × 3 sizes = 9 datasets
+
+Running timing experiments (27 total)...
+  Done.
+
+
+==============================================================
+  Input Type: Random
+==============================================================
+     Size    Insertion Sort    Merge Sort    Quick Sort
+  -------  ----------------  ------------  ------------
+     1000          13.32 ms           1.20 ms           0.75 ms
+     5000         365.74 ms           7.55 ms           4.53 ms
+    10000        1459.97 ms          17.26 ms           9.97 ms
+
+==============================================================
+  Input Type: Already Sorted
+==============================================================
+     Size    Insertion Sort    Merge Sort    Quick Sort
+  -------  ----------------  ------------  ------------
+     1000           0.06 ms           1.33 ms          32.09 ms
+     5000           0.35 ms           4.86 ms         859.92 ms
+    10000           0.76 ms           9.94 ms        3352.99 ms
+
+==============================================================
+  Input Type: Reverse Sorted
+==============================================================
+     Size    Insertion Sort    Merge Sort    Quick Sort
+  -------  ----------------  ------------  ------------
+     1000          23.53 ms           0.91 ms          24.42 ms
+     5000         730.94 ms           5.03 ms         579.64 ms
+    10000        2793.82 ms          11.12 ms        2345.33 ms
+
+
+=== Properties Summary ===
+  Algorithm         Stable  In-Place   Best        Average     Worst     
+  ----------------  ------  ---------  ----------  ----------  ----------
+  Insertion Sort    Yes     Yes        O(n)        O(n^2)      O(n^2)    
+  Merge Sort        Yes     No         O(n logn)   O(n logn)   O(n logn) 
+  Quick Sort        No      Yes        O(n logn)   O(n logn)   O(n^2)    
+

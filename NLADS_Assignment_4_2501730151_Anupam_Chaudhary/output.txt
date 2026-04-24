@@ -1,0 +1,87 @@
+╔══════════════════════════════════════════════════════════╗
+║   Data Management Mini Toolkit (DMMT) — Unit 4          ║
+║   Author: Anupam Chaudhary  |  Roll: 2501730151         ║
+╚══════════════════════════════════════════════════════════╝
+
+============================================================
+Task 1: Binary Search Tree (BST)
+============================================================
+
+Inserting: [50, 30, 70, 20, 40, 60, 80]
+Inorder after insert: [20, 30, 40, 50, 60, 70, 80]
+
+--- Search ---
+  search(20): Found
+  search(90): Not Found
+
+--- Delete leaf node: 20 (no children) ---
+  Inorder after deleting 20: [30, 40, 50, 60, 70, 80]
+
+--- Delete node with one child: insert 65, then delete 60 ---
+  Inorder after inserting 65: [30, 40, 50, 60, 65, 70, 80]
+  Inorder after deleting 60 (one child=65): [30, 40, 50, 65, 70, 80]
+
+--- Delete node with two children: delete 30 ---
+  Inorder after deleting 30 (two children): [40, 50, 65, 70, 80]
+
+--- Delete root node with two children: delete 50 ---
+  Inorder after deleting 50 (root, two children): [40, 65, 70, 80]
+
+--- Edge case: delete non-existent key ---
+  [Not Found] Key 999 not in BST.
+
+============================================================
+Task 2: Graph — Adjacency List + BFS + DFS
+============================================================
+
+  Adjacency List:
+    A → [B(w=2), C(w=4)]
+    B → [D(w=7), E(w=3)]
+    C → [E(w=1), F(w=8)]
+    D → [F(w=5)]
+    E → [D(w=2), F(w=6)]
+    F → []
+
+  BFS from A: A → B → C → D → E → F
+  DFS from A: A → B → D → F → E → C
+
+  Total nodes: 6,  Total edges: 9
+
+============================================================
+Task 3: Hash Table with Separate Chaining
+============================================================
+
+Inserting keys (table_size=5): [10, 15, 20, 7, 12]
+  Hash function: index = key % 5
+  Expected collisions:
+    key=10  →  bucket[0]
+    key=15  →  bucket[0]
+    key=20  →  bucket[0]
+    key= 7  →  bucket[2]
+    key=12  →  bucket[2]
+
+  Hash Table (size=5):
+    Bucket[0]: [(10, 'ten'), (15, 'fifteen'), (20, 'twenty')]
+    Bucket[1]: []
+    Bucket[2]: [(7, 'seven'), (12, 'twelve')]
+    Bucket[3]: []
+    Bucket[4]: []
+
+--- Retrieve keys ---
+  get(10): ten
+  get( 7): seven
+  get(12): twelve
+
+--- Delete key 15 from bucket[0] (collided bucket) ---
+  Hash Table (size=5):
+    Bucket[0]: [(10, 'ten'), (20, 'twenty')]
+    Bucket[1]: []
+    Bucket[2]: [(7, 'seven'), (12, 'twelve')]
+    Bucket[3]: []
+    Bucket[4]: []
+
+--- Retrieve deleted key ---
+  get(15): None (deleted)
+
+--- Edge case: delete non-existent key ---
+  [Not Found] Key 99 not in hash table.
